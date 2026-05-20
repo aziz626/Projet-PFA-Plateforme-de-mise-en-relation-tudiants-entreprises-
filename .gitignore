@@ -3,7 +3,6 @@
 
 # Test and coverage output
 /.phpunit.result.cache
-/coverage-*/
 
 # Runtime/user uploaded files
 /uploads/
