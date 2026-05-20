@@ -1,0 +1,1 @@
+{"version":1,"defects":{"Tests\\Integrite\\SystemIntegrityTest::testConfigFilesExist":3},"times":{"Tests\\Integrite\\SystemIntegrityTest::testConfigFilesExist":0.004,"Tests\\Integrite\\SystemIntegrityTest::testUploadDirectoryIsWritable":0.001,"Tests\\Performance\\SitePerformanceTest::testHomePagePerformance":0.034}}
