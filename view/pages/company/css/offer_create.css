@@ -1,0 +1,14 @@
+.page-content { padding-top:80px; }
+.form-wrapper { max-width:700px; margin:2rem auto; padding:0 1rem; }
+.form-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:2rem; box-shadow:var(--shadow-md); }
+.form-title { font-size:1.4rem; font-weight:700; margin-bottom:1.5rem; }
+.form-label { font-weight:500; font-size:.88rem; color:var(--text-2); margin-bottom:.35rem; display:block; }
+.form-control,.form-select { background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:var(--r-md); padding:.65rem 1rem; font-family:'Sora',sans-serif; font-size:.88rem; width:100%; transition:border-color .15s; }
+.form-control:focus,.form-select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,210,255,.15); outline:none; }
+.form-group { margin-bottom:1.25rem; }
+.btn-submit { background:var(--accent); color:#0f1117; font-weight:700; border:none; border-radius:var(--r-md); padding:.75rem 2rem; font-size:.95rem; cursor:pointer; }
+.btn-submit:hover { background:var(--accent-hover); }
+.back-link { display:inline-flex; align-items:center; gap:.4rem; font-size:.85rem; color:var(--text-muted); text-decoration:none; margin-bottom:1.25rem; }
+.back-link:hover { color:var(--accent); }
+.row-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:540px){.row-2{grid-template-columns:1fr;}}

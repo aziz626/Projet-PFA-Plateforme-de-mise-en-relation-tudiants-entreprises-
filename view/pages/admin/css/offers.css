@@ -1,0 +1,16 @@
+@import url('shared.css');
+
+.offer-type-badge {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+}
+
+.offer-type-stage { background: #e0f2fe; color: #0284c7; border-color: #bae6fd; }
+.offer-type-alternance { background: #f3e8ff; color: #9333ea; border-color: #e9d5ff; }
+.offer-type-emploi { background: #dcfce7; color: #16a34a; border-color: #bbf7d0; }
+.offer-type-freelance { background: #ffedd5; color: #ea580c; border-color: #fed7aa; }

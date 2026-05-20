@@ -1,0 +1,181 @@
+:root {
+    --accent-glow: rgba(99, 102, 241, 0.15);
+}
+
+.cd-wrapper {
+    max-width: 1200px;
+    margin: 80px auto 0; /* Adjusted for top navbar */
+    padding: 40px 20px;
+}
+
+/* Course Header */
+.cd-header {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+    margin-bottom: 60px;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .cd-header { grid-template-columns: 1fr; }
+    .cd-sidebar { position: static !important; }
+}
+
+.cd-content-main h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.cd-badges {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cd-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-cat { background: var(--accent-glow); color: var(--accent); }
+.badge-lvl { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+.cd-desc {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.cd-instructor {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.inst-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.inst-info h4 { font-size: 16px; margin: 0; font-weight: 700; }
+.inst-info p { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; }
+
+/* Sidebar Card */
+.cd-sidebar {
+    position: sticky;
+    top: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.cd-video-placeholder {
+    aspect-ratio: 16/9;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.play-btn {
+    width: 64px;
+    height: 64px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.play-btn:hover { transform: scale(1.1); background: var(--accent); border-color: var(--accent); }
+
+.cd-sidebar-body { padding: 32px; }
+
+.cd-price { font-size: 32px; font-weight: 800; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+.cd-price span { font-size: 16px; color: var(--text-muted); font-weight: 400; text-decoration: line-through; }
+
+.btn-enroll {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-enroll:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(99,102,241,0.2); }
+
+.cd-features { list-style: none; padding: 0; margin: 0; }
+.cd-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; color: var(--text-muted); }
+.cd-feature svg { color: var(--accent); }
+
+/* Curriculum */
+.cd-section-title { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+
+.curriculum-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.ci-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ci-header:hover { background: var(--accent-glow); }
+
+.ci-title { font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.ci-meta { font-size: 13px; color: var(--text-muted); }
+
+.ci-lessons { padding: 8px 0; border-top: 1px solid var(--border-color); display: none; }
+.curriculum-item.open .ci-lessons { display: block; }
+
+.lesson-row {
+    padding: 12px 24px 12px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.lesson-row:hover { background: var(--accent-glow); color: var(--accent); }

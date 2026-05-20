@@ -1,0 +1,10 @@
+# NextGen Search Engine — Python Dependencies
+# =============================================
+# Install with:  pip install -r requirements.txt
+
+# MySQL/MariaDB connector (for build_index_from_db)
+# Required only when connecting to the live XAMPP database.
+mysql-connector-python>=8.3.0
+
+# Optional: faster JSON serialisation (auto-used by the API server if present)
+# orjson>=3.9.0

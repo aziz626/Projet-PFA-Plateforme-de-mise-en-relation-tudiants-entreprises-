@@ -1,0 +1,282 @@
+/* ─── notifications.css — NextGen Notifications Page ──────────────────────── */
+
+.content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 10px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.notif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 16px;
+    animation: fadeSlideDown 0.5s ease both;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 8px;
+    letter-spacing: -0.03em;
+}
+
+.page-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.btn-mark-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-mark-all:hover {
+    background: var(--surface2);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* ── Filters ────────────────────────────────────────────────────────────── */
+.notif-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.5s ease 0.1s both;
+}
+
+.filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.filter-chip:hover {
+    background: var(--surface2);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+.filter-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+/* ── Notification List ─────────────────────────────────────────────────── */
+.notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeSlideUp 0.6s ease 0.2s both;
+}
+
+.notif-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
+}
+
+.notif-card:hover { 
+    border-color: var(--accent-subtle);
+    transform: translateY(-4px) scale(1.005);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06); 
+}
+
+/* Unread state */
+.notif-card.unread { 
+    background: linear-gradient(135deg, var(--surface), rgba(0, 210, 255, 0.03)); 
+    border-color: var(--accent-subtle);
+}
+
+.notif-dot {
+    position: absolute;
+    top: 28px;
+    left: 12px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+    border: 2px solid var(--surface);
+}
+
+/* Icons */
+.notif-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+.notif-card:hover .notif-icon-wrap {
+    transform: rotate(5deg) scale(1.1);
+}
+
+.notif-icon-wrap.sys { background: rgba(59,130,246,0.1); color: #3b82f6; }
+.notif-icon-wrap.app { background: rgba(16,185,129,0.1); color: #10b981; }
+.notif-icon-wrap.msg { background: rgba(99,102,241,0.1); color: #6366f1; }
+
+/* Content */
+.notif-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notif-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.notif-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.notif-title:hover { color: var(--accent); }
+
+.notif-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.notif-body {
+    font-size: 14.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+    margin: 0 0 18px 0;
+}
+
+.notif-card.unread .notif-body { 
+    color: var(--text); 
+    font-weight: 500; 
+}
+
+/* Actions */
+.notif-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notif-action-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    background: var(--accent-subtle);
+    padding: 6px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+.notif-action-link:hover { 
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 10px var(--accent-glow);
+}
+
+.btn-delete-notif {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+.btn-delete-notif:hover { 
+    color: #ff4757; 
+    opacity: 1;
+}
+
+/* ── Empty State ────────────────────────────────────────────────────────── */
+.notif-empty {
+    text-align: center;
+    padding: 100px 40px;
+    background: rgba(255,255,255,0.02);
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(4px);
+}
+
+.notif-empty-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.notif-empty h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .content-wrapper { padding: 0 15px; }
+    .notif-card { flex-direction: column; padding: 20px; gap: 15px; }
+    .notif-dot { top: 20px; left: 8px; }
+    .notif-header { flex-direction: column; align-items: flex-start; }
+    .btn-mark-all { width: 100%; justify-content: center; }
+}
+
+/* Custom Scrollbar for list */
+.notif-list::-webkit-scrollbar {
+    width: 6px;
+}
+.notif-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+.notif-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}

@@ -1,0 +1,93 @@
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.back-link {
+  color: rgb(45, 161, 199);
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.card h1 {
+  margin-top: 0;
+}
+
+.balance p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.balance h2 {
+  color: rgb(45, 161, 199);
+  margin: 5px 0 10px 0;
+}
+
+.balance small a {
+  color: rgb(45, 161, 199);
+  text-decoration: none;
+}
+
+.purchase {
+  margin-top: 20px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.product img {
+  width: 150px;
+  margin-right: 10px;
+}
+
+
+
+
+
+.summary {
+  margin: 20px 0;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.summary .total {
+  font-weight: bold;
+}
+
+#buy-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: rgb(45, 161, 199);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+

@@ -1,0 +1,20 @@
+# Dependencies
+/vendor/
+
+# Test and coverage output
+/.phpunit.result.cache
+/coverage-*/
+
+# Runtime/user uploaded files
+/uploads/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini

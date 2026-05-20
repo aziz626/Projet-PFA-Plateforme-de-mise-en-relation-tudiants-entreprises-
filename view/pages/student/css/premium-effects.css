@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   premium-effects.css — Extra polish for NextGen Learning Hub
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Glassmorphism for Hero */
+.courses-hero {
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(79, 70, 229, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Floating Animation for Hero Stats */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-stat {
+    animation: float 4s ease-in-out infinite;
+}
+.hero-stat:nth-child(2) { animation-delay: 1s; }
+.hero-stat:nth-child(3) { animation-delay: 2s; }
+
+/* Shimmer Effect for Thumbnails */
+@keyframes shimmer {
+    0% { background-position: -468px 0; }
+    100% { background-position: 468px 0; }
+}
+
+.course-thumb {
+    background: #f6f7f8;
+    background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+    background-repeat: no-repeat;
+    background-size: 800px 104px; 
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+}
+
+/* Premium Card Scaling */
+.course-card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.course-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Badge Glow */
+.badge-cert {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Tab Pill Motion */
+.tab-pill {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-pill.active {
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transform: scale(1.05);
+}
+
+/* Smooth Category Chips */
+.cat-chip {
+    transition: all 0.25s ease;
+}
+
+.cat-chip:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+    color: white !important;
+}

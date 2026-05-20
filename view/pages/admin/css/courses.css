@@ -1,0 +1,14 @@
+@import url('shared.css');
+
+.course-thumb {
+    width: 48px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.status-approved { background: #d1fae5; color: #059669; border-color: #a7f3d0; }
+.status-pending { background: #fef3c7; color: #d97706; border-color: #fde68a; }
+.status-rejected { background: #fee2e2; color: #dc2626; border-color: #fecaca; }

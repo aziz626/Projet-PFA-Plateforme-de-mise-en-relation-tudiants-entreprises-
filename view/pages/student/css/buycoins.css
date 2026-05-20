@@ -1,0 +1,174 @@
+/* buycoins.css - NextGen Premium Pricing */
+:root {
+    --pricing-starter: #94a3b8;
+    --pricing-pro: #6366f1;
+    --pricing-elite: #f59e0b;
+}
+
+.buy-coins-wrapper {
+    max-width: 1100px;
+    margin: 100px auto 60px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.bc-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text), var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bc-header p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 48px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 992px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent);
+}
+
+.pricing-card.popular {
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px var(--accent-glow);
+    transform: scale(1.05);
+    z-index: 2;
+}
+
+.pricing-card.popular:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 20px;
+    right: -35px;
+    background: var(--accent);
+    color: white;
+    padding: 6px 40px;
+    font-size: 11px;
+    font-weight: 800;
+    transform: rotate(45deg);
+    text-transform: uppercase;
+}
+
+.pc-icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+}
+
+.pc-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.pc-coins {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.pc-coins span {
+    font-size: 18px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.pc-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 24px;
+}
+
+.pc-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    text-align: left;
+    width: 100%;
+}
+
+.pc-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.pc-feature svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.btn-buy-coins {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    margin-top: auto;
+}
+
+.card-starter .btn-buy-coins { background: var(--bg); color: var(--text); }
+.card-pro .btn-buy-coins { background: var(--accent); color: white; }
+.card-elite .btn-buy-coins { background: var(--pricing-elite); color: white; }
+
+.btn-buy-coins:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .pricing-card {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .card-starter .btn-buy-coins {
+    background: rgba(255,255,255,0.05);
+    color: #f1f5f9;
+}

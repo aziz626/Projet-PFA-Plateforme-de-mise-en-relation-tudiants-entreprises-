@@ -1,0 +1,17 @@
+.main-content { padding-top: 100px !important; }
+.notif-card { transition: transform 0.2s, background 0.2s; }
+.notif-card:hover { transform: translateX(5px); background: var(--surface2) !important; }
+.btn-mark-all {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-md);
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+.btn-mark-all:hover { background: var(--border); border-color: var(--accent); color: var(--accent); }

@@ -1,0 +1,252 @@
+/* ─── wallet.css — NextGen Wallet Page ───────────────────────────────────── */
+
+.wallet-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+.wallet-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .wallet-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Left Column ───────────────────────────────────────────────────────── */
+.wallet-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Balance Card */
+.balance-card {
+    background: linear-gradient(135deg, rgba(30,30,40,1) 0%, rgba(20,20,25,1) 100%);
+    border-radius: 20px;
+    padding: 32px 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.bc-bg-glow {
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: var(--accent);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.bc-content { position: relative; z-index: 2; }
+
+.bc-label {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.bc-amount {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.bc-coin-icon { font-size: 42px; line-height: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+.bc-number {
+    font-size: 52px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.bc-stats {
+    display: flex;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.bc-stat-item { display: flex; flex-direction: column; gap: 4px; }
+.bcs-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+.bcs-val   { font-size: 15px; font-weight: 700; font-family: var(--font-mono); }
+
+/* Reward Card */
+.reward-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.rc-icon { font-size: 48px; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+.rc-info h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.rc-info p  { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+
+.btn-claim {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    color: #fff;
+    border: none;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--accent-glow);
+    transition: all var(--transition);
+}
+.btn-claim:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--accent-glow); filter: brightness(1.1); }
+.btn-claim:active { transform: translateY(0); }
+
+.btn-claim.claimed {
+    background: var(--surface2);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    border: 1px solid var(--border);
+    transform: none;
+    filter: none;
+}
+
+/* ── Right Column ──────────────────────────────────────────────────────── */
+.wallet-right {
+    min-height: 500px;
+    background: var(--surface);
+}
+
+.tx-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.tx-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface2);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tx-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    transition: background var(--transition), border-color var(--transition);
+    animation: fadeSlideUp 0.4s ease both;
+}
+.tx-item:hover { background: var(--surface2); border-color: rgba(99,102,241,0.3); }
+
+.tx-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.tx-details { flex: 1; min-width: 0; }
+.tx-desc {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tx-date { font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.tx-amount {
+    font-size: 16px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+}
+.tx-amount.pos { color: var(--green); }
+.tx-amount.neg { color: var(--text); }
+
+.tx-empty {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-muted);
+}
+.tx-empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+.tx-empty p    { font-size: 14px; }
+/* ── Matrix Theme Overrides ── */
+[data-theme="matrix"] .balance-card {
+    background: #000 !important;
+    border: 2px solid var(--accent) !important;
+    box-shadow: 8px 8px 0px var(--accent) !important;
+}
+[data-theme="matrix"] .bc-number,
+[data-theme="matrix"] .bc-label,
+[data-theme="matrix"] .bcs-val {
+    color: var(--accent) !important;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+[data-theme="matrix"] .reward-card {
+    background: #000 !important;
+    border: 2px solid var(--accent) !important;
+}
+
+/* ── Safra Theme Overrides ── */
+[data-theme="safra"] .balance-card {
+    background: var(--gold-gradient) !important;
+    color: #1e1b18 !important;
+}
+[data-theme="safra"] .bc-number,
+[data-theme="safra"] .bc-label,
+[data-theme="safra"] .bcs-val,
+[data-theme="safra"] .bcs-label {
+    color: #1e1b18 !important;
+}
+[data-theme="safra"] .bc-bg-glow { background: #fff; }
+
+/* ── Kacem Theme Overrides ── */
+[data-theme="kacem"] .balance-card {
+    background: var(--glass) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37) !important;
+}
+[data-theme="kacem"] .bc-number {
+    background: var(--anime-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}

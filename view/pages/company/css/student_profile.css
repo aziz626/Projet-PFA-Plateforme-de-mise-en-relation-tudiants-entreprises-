@@ -1,0 +1,96 @@
+.profile-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+}
+.profile-header::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; width: 300px;
+    background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.05), transparent);
+    pointer-events: none;
+}
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 24px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    border: 4px solid var(--border);
+    box-shadow: var(--shadow-md);
+    object-fit: cover;
+}
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.section-title i { color: var(--accent); }
+
+.info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.data-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 0.25rem; }
+.data-value { font-weight: 600; color: var(--text); margin-bottom: 1.25rem; }
+
+.project-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+.project-item:hover { border-color: var(--accent); transform: translateX(5px); }
+.project-title { font-weight: 700; color: var(--text); margin-bottom: 0.4rem; font-size: 1rem; }
+.project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+.project-link { font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; }
+
+.cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    border-radius: var(--r-md);
+    margin-bottom: 0.75rem;
+}
+.cert-icon { width: 36px; height: 36px; background: rgba(var(--accent-rgb), 0.1); color: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.cert-info { flex: 1; }
+.cert-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.cert-issuer { font-size: 0.75rem; color: var(--text-muted); }
+
+.xp-stat {
+    background: var(--surface2);
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+.xp-value { font-size: 1.5rem; font-weight: 800; color: var(--amber); line-height: 1; margin-bottom: 0.25rem; }
+.xp-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
